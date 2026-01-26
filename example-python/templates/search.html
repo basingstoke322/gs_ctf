@@ -1,5 +1,12 @@
 <form action="search">
     <label for="value"></label>
     <input type="text" name="value"/>
-    <button type="submit"></button>
+    <button type="submit">Search</button>
 </form>
+{% if result %}
+{{ result }}
+{% endif %}
+<div>
+    <a href="add">add</a>
+    <a href="search">search</a>
+</div>
