@@ -5,9 +5,7 @@ app = Flask('Birthdays')
 
 @app.get("/")
 def hello():
-    a = 0
-    name = request.args.get("name", "world")
-    return render_template_string("Hello " + name)
+    return render_template("index.html")
 
 @app.route("/search")
 def search():
@@ -15,15 +13,15 @@ def search():
     if value is not None:
         con = sqlite3.connect("tutorial.db")
         cur = con.cursor()
-        app.logger.info("select * from birthdays where name like '%" + value + "%'")
         cur.execute("select * from birthdays where name like '%" + value + "%'")
         data = cur.fetchall()
         con.close()
         if len(data) > 0:
             a = ''            
             for i in data:
-                a += (f"<p>date: {i[1]}, name: {render_template_string(i[0])}</p>")
-            return a
+                a += "<p>date: "+ i[1] + ", name: " + i[0]+"</p>"
+            app.logger.info(a)
+            return render_template_string(a)
     return render_template("search.html")
 
 @app.route("/add")
