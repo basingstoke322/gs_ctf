@@ -13,7 +13,13 @@ def search():
     if value is not None:
         con = sqlite3.connect("tutorial.db")
         cur = con.cursor()
-        cur.execute("select * from birthdays where name like '%" + value + "%'")
+        #fix sqli
+        safe_value = value
+        bad_sym = ["'", "\""]
+        for sym in bad_sym:
+            safe_value = safe_value.replace(sym, "")
+
+        cur.execute("select * from birthdays where name like '%" + safe_value + "%'")
         data = cur.fetchall()
         con.close()
         if len(data) > 0:
@@ -31,7 +37,14 @@ def add():
     if name is not None and date is not None:
         con = sqlite3.connect("tutorial.db")
         cur = con.cursor()
-        cur.execute(f"insert into birthdays(name,date) values('{name}', '{date}')")
+
+        #fix ssti
+        safe_name = name
+        bad_sym = ["'", "\"", "{{", "}}"]
+        for sym in bad_sym:
+            safe_name = safe_name.replace(sym, "")
+
+        cur.execute(f"insert into birthdays(name,date) values('{safe_name}', '{date}')")
         con.commit()
         con.close()
     return render_template("add.html")

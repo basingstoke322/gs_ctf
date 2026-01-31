@@ -1,5 +1,9 @@
 <?php
-$filePath = '/var/www/html/files/' . $_GET['file'];
+#fix path traverse
+$f = $_GET['file'];
+$f = str_replace("..", "", $f);
+
+$filePath = '/var/www/html/files/' . $f;
 
 if (file_exists($filePath)) {
     $fileName = basename($filePath);

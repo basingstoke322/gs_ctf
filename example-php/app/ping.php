@@ -128,7 +128,10 @@
             <pre>
                 <?php
                 $ip = $_GET['ip'];
-                echo shell_exec("ping -c 1 $ip");
+                # fix CMDi
+                $bad_sym = [";", "|", "&&", " "];
+                $safe_ip = str_replace($bad_sym, "", $ip);
+                echo shell_exec("ping -c 1 $safe_ip");
                 ?>
             </pre>
         <?php endif; ?>
